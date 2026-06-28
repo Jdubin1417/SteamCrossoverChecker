@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steam Crossover Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🎮 Steam Compatibility Checker</h1>
+    <p class="sub">Checks your Steam library against the <strong>CrossOver</strong> and
+      <strong>ProtonDB</strong> compatibility databases — all locally.</p>
+  </header>
+
+  <section class="card" id="form-card">
+    <form id="cfg-form">
+      <div class="field">
+        <label for="api_key">Steam Web API Key</label>
+        <input id="api_key" type="password" autocomplete="off"
+               placeholder="32-character key">
+        <small>Get one at
+          <a href="https://steamcommunity.com/dev/apikey" target="_blank"
+             rel="noopener">steamcommunity.com/dev/apikey</a></small>
+      </div>
+      <div class="field">
+        <label for="steamid">SteamID, profile URL, or vanity name</label>
+        <input id="steamid" type="text" autocomplete="off"
+               placeholder="76561198... or your custom URL name">
+      </div>
+      <label class="remember">
+        <input type="checkbox" id="remember"> Remember on this device
+      </label>
+      <button type="submit" id="load-btn">Load my library</button>
+    </form>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section class="card hidden" id="results-card">
+    <div id="stats" class="stats-grid"></div>
+    <div class="toolbar">
+      <input id="filter" type="search" placeholder="Filter games…">
+      <select id="cx-filter">
+        <option value="0">CrossOver: any</option>
+        <option value="5">5★ only</option>
+        <option value="4">4★ only</option>
+        <option value="3">3★ only</option>
+        <option value="2">2★ only</option>
+        <option value="1">1★ only</option>
+        <option value="rated">Rated only</option>
+        <option value="unrated">Not found only</option>
+        <option value="lowNoMac">⚠️ 1–2★ &amp; no Mac</option>
+      </select>
+      <select id="plat-filter">
+        <option value="any">Native: any</option>
+        <option value="mac">🍎 Native Mac</option>
+        <option value="linux">🐧 Native Linux</option>
+        <option value="windows">🪟 Native Win</option>
+        <option value="nomac">No Mac build</option>
+        <option value="runnable">✅ Mac-runnable</option>
+      </select>
+      <select id="sort">
+        <option value="name">Sort: Name</option>
+        <option value="crossover">Sort: CrossOver rating</option>
+        <option value="protondb">Sort: ProtonDB tier</option>
+      </select>
+      <button type="button" id="refresh-btn" class="ghost">↻ Refresh library</button>
+      <span id="progress" class="progress"></span>
+    </div>
+    <table id="games">
+      <thead>
+        <tr>
+          <th>Game</th>
+          <th>CrossOver</th>
+          <th>ProtonDB</th>
+          <th>Native versions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Ratings: CrossOver is out of 5 stars (fuzzy-matched by name).
+       ProtonDB tiers range Platinum → Borked. Native shows official Steam
+       builds. Data cached locally for 7 days.</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
